@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аманатым ❤️</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* МАГИЧЕСКИЙ СЛЕД (ЗВЕЗДНАЯ ПЫЛЬ) */
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: gold;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px gold;
+            animation: sparkleAnim 1s linear forwards;
+            z-index: 9999;
+        }
+
+        @keyframes sparkleAnim {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* ПАДАЮЩИЕ СЕРДЕЧКИ НА ФОНЕ */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .falling-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.5);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* МУЗЫКАЛЬНАЯ КНОПКА */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* ЭКРАНЫ */
+        #start-screen {
+            text-align: center;
+            z-index: 100;
+        }
+
+        .angel {
+            font-size: 100px;
+            animation: float 3s ease-in-out infinite;
+            display: block;
+            filter: drop-shadow(0 0 15px white);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .btn-main {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+            transition: 0.4s;
+            margin-top: 20px;
+            font-family: inherit;
+        }
+
+        .btn-main:hover { transform: scale(1.05); background: #ff758f; }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            text-align: center;
+            max-width: 550px;
+            width: 85%;
+            display: none;
+            opacity: 0;
+            transition: 1.5s;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        h1 { color: #d81b60; font-size: 2rem; margin-bottom: 25px; }
+        p { color: #4e342e; line-height: 1.8; font-size: 1.2rem; font-style: italic; }
+        .final-words { color: #ff4d6d; font-weight: bold; display: block; margin-top: 20px; font-size: 1.3rem; }
+
+        /* СЕКРЕТНАЯ КНОПКА */
+        .secret-btn {
+            background: none;
+            border: 1px dashed #ff4d6d;
+            color: #ff4d6d;
+            padding: 12px 25px;
+            margin-top: 30px;
+            cursor: pointer;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .secret-btn:hover { background: rgba(255, 77, 109, 0.1); }
+
+        /* МОДАЛЬНОЕ ОКНО */
+        #modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            z-index: 2000;
+            text-align: center;
+            box-shadow: 0 0 100px rgba(0,0,0,0.4);
+            transition: 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 300px;
+        }
+
+        #modal.active { transform: translate(-50%, -50%) scale(1); }
+    </style>
+</head>
+<body>
+
+    <button class="music-btn" onclick="toggleMusic()">🎵</button>
+    <audio id="bgMusic" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <div class="heart-bg" id="heartBg"></div>
+
+    <div id="start-screen">
+        <span class="angel">👼❤️</span>
+        <button class="btn-main" onclick="openHeart()">Открыть Аманатым ❤️</button>
+    </div>
+
+    <div class="message-card" id="card">
+        <h1>Только для тебя ❤</h1>
+        <p>
+            Знаешь, я никогда не умел красиво говорить, ✨<br>
+            но с тобой всё по-другому. 🥰<br>
+            <br>
+            ☕ В этом шумном мире ты стала для меня тем самым местом, <br>
+            🏠 где мне просто спокойно и хорошо. <br>
+            <br>
+            👀 Люблю твой взгляд, твой голос 🎶 и то, как ты меняешь <br>
+            мой день одной своей улыбкой. 🥰<br>
+            <br>
+            Ты — мой самый лучший выбор в жизни. ⭐<br>
+            <br>
+            <span class="final-words">💖 И я сделаю всё, чтобы ты была счастлива. 💖</span>
+        </p>
+        <button class="secret-btn" onclick="showSecret()">Нажми на главный секрет 🤫</button>
+    </div>
+
+    <div id="modal">
+        <h2 style="color: #ff4d6d;">Мой секрет:</h2>
+        <p style="font-size: 1.3rem; color: #333;">Ты — моё самое дорогое сокровище. Люблю тебя! 💍❤️</p>
+        <button class="btn-main" onclick="closeSecret()" style="padding: 10px 30px;">Закрыть</button>
+    </div>
+
+    <script>
+        // МАГИЧЕСКИЙ СЛЕД
+        document.addEventListener('mousemove', (e) => createSparkle(e.pageX, e.pageY));
+        document.addEventListener('touchmove', (e) => createSparkle(e.touches[0].pageX, e.touches[0].pageY));
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        // БОЛЬШЕ СЕРДЕЧЕК
+        function createHearts() {
+            const bg = document.getElementById('heartBg');
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('falling-heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                bg.appendChild(heart);
+            }
+        }
+
+        // МУЗЫКА
+        const audio = document.getElementById('bgMusic');
+        function toggleMusic() {
+            if (audio.paused) audio.play(); else audio.pause();
+        }
+
+        // ЛОГИКА
+        function openHeart() {
+            document.getElementById('start-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-screen').style.display = 'none';
+                const card = document.getElementById('card');
+                card.style.display = 'block';
+                setTimeout(() => card.style.opacity = '1', 100);
+                createHearts();
+                audio.play();
+            }, 500);
+        }
+
+        function showSecret() { document.getElementById('modal').classList.add('active'); }
+        function closeSecret() { document.getElementById('modal').classList.remove('active'); }
+    </script>
+</body>
+</html>
